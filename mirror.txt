@@ -6,18 +6,18 @@
 
 
 # danmu-api
-logvar/danmu-api:1.22.1|dh-danmu-api:1.22.1
 logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
 logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
+logvar/danmu-api:1.22.5|dh-danmu-api:1.22.5
 
 # docker-proxy
 dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 dqzboy/registry:v5.1.9|dh-registry:v5.1.9
 
 # dozzle
-amir20/dozzle:v11.6.2|dh-dozzle:v11.6.2
 amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
 amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
+amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
 
 # fastnet
 linkease/fastnet:0.8.10|dh-fastnet:0.8.10
