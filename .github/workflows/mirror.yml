@@ -1,0 +1,80 @@
+name: mirror-dockerhub
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "只同步匹配此关键字的镜像行（留空=全部）"
+        required: false
+        default: ""
+  push:
+    paths:
+      - mirror.txt
+      - .github/workflows/mirror.yml
+  schedule:
+    - cron: "30 19 * * 0"
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        shell: bash
+        env:
+          ONLY: ${{ github.event.inputs.only }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          only = (os.environ.get("ONLY") or "").strip()
+          rows = []
+          for line in open("mirror.txt", encoding="utf-8"):
+              line = line.split("#")[0].strip()
+              if not line or "|" not in line:
+                  continue
+              src, dst = [x.strip() for x in line.split("|", 1)]
+              if only and only not in src and only not in dst:
+                  continue
+              rows.append({"src": src, "dst": dst})
+          print("matrix=" + json.dumps({"include": rows}, separators=(",", ":")))
+          PY
+
+  copy:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - name: Pull ${{ matrix.src }}
+        run: docker pull "${{ matrix.src }}"
+
+      - name: Push ghcr.io/sfr97/${{ matrix.dst }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          docker tag "${{ matrix.src }}" "ghcr.io/sfr97/${{ matrix.dst }}"
+          docker push "ghcr.io/sfr97/${{ matrix.dst }}"
+          docker logout ghcr.io
+
+      - name: Cleanup runner disk
+        if: always()
+        run: docker rmi "${{ matrix.src }}" "ghcr.io/sfr97/${{ matrix.dst }}" >/dev/null 2>&1 || true
+
+      - name: Summary
+        if: always()
+        run: |
+          echo "- \`${{ matrix.src }}\` → \`ghcr.io/sfr97/${{ matrix.dst }}\`" >> "$GITHUB_STEP_SUMMARY"
