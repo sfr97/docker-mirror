@@ -103,6 +103,7 @@ jobs:
           exit 1
 
       - name: Push ghcr.io/sfr97/${{ matrix.dst }}
+        if: steps.check.outputs.skip != 'true'
         shell: bash
         run: |
           set -euo pipefail
