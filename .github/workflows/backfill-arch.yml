@@ -1,0 +1,41 @@
+name: backfill-arch
+
+# 把已转存的单架构包补成上游的多架构（amd64 + arm64）。
+# 用于 1Panel 官方应用这类 data.yml 里声明了 amd64/arm64 的镜像，
+# 避免 arm64 服务器拉不到镜像。
+
+on:
+  workflow_dispatch:
+    inputs:
+      repos:
+        description: "空格分隔的 dh-* 仓库名（不含命名空间）"
+        required: true
+        default: "dh-hermes-agent dh-deepseek-harness dh-openclaw dh-openresty"
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 逐个小包补多架构
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          for dst in ${{ github.event.inputs.repos }}; do
+            line=$(grep -E "^[^#].*\|${dst}:" mirror.txt | head -1 || true)
+            if [ -z "$line" ]; then
+              echo "::error::mirror.txt 中找不到 ${dst}"
+              exit 1
+            fi
+            src="${line%%|*}"
+            echo "===== ${dst}  <=  ${src}"
+            docker buildx imagetools create -t "ghcr.io/sfr97/${dst}" "${src}"
+            docker buildx imagetools inspect "ghcr.io/sfr97/${dst}" | grep -E 'Platform|MediaType|Name' || true
+          done
