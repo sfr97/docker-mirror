@@ -63,6 +63,17 @@ jobs:
         run: |
           set -uo pipefail
           SRC="${{ matrix.src }}"
+          # 上游本身在 ghcr 的镜像（komari、umami），直接按原地址拉，不走 Docker Hub 镜像站
+          case "$SRC" in
+            ghcr.io/*)
+              echo "尝试源：$SRC（上游镜像本来就在 ghcr）"
+              if docker pull "$SRC"; then
+                echo "SRC_RESOLVED=$SRC" >> "$GITHUB_ENV"
+                exit 0
+              fi
+              echo "::warning::ghcr 源不可用：$SRC"
+              ;;
+          esac
           for REG in docker.io docker.m.daocloud.io; do
             echo "尝试源：$REG/$SRC"
             if docker pull "$REG/$SRC"; then
