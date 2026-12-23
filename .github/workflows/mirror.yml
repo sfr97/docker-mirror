@@ -55,24 +55,37 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 6
+      max-parallel: 4
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
       - name: Pull ${{ matrix.src }}
-        run: docker pull "${{ matrix.src }}"
+        shell: bash
+        run: |
+          set -uo pipefail
+          SRC="${{ matrix.src }}"
+          for REG in docker.io docker.m.daocloud.io; do
+            echo "尝试源：$REG/$SRC"
+            if docker pull "$REG/$SRC"; then
+              echo "SRC_RESOLVED=$REG/$SRC" >> "$GITHUB_ENV"
+              exit 0
+            fi
+            echo "::warning::源不可用，换下一个：$REG/$SRC"
+          done
+          echo "::error::所有源都拉取失败：$SRC"
+          exit 1
 
       - name: Push ghcr.io/sfr97/${{ matrix.dst }}
         shell: bash
         run: |
           set -euo pipefail
           echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          docker tag "${{ matrix.src }}" "ghcr.io/sfr97/${{ matrix.dst }}"
+          docker tag "$SRC_RESOLVED" "ghcr.io/sfr97/${{ matrix.dst }}"
           docker push "ghcr.io/sfr97/${{ matrix.dst }}"
           docker logout ghcr.io
 
       - name: Cleanup runner disk
         if: always()
-        run: docker rmi "${{ matrix.src }}" "ghcr.io/sfr97/${{ matrix.dst }}" >/dev/null 2>&1 || true
+        run: docker rmi "$SRC_RESOLVED" "ghcr.io/sfr97/${{ matrix.dst }}" >/dev/null 2>&1 || true
 
       - name: Summary
         if: always()
