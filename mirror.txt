@@ -1,58 +1,57 @@
 # 1Panel appstore 用到的 Docker Hub 镜像 → 转存到 ghcr.io/sfr97
-# 格式：源镜像 | 目标镜像（ghcr.io/sfr97/ 之后的部分）
-# 源走南京大学 Docker Hub 加速（docker.nju.edu.cn），避开 GitHub Actions 共享 IP 被 Docker Hub 限流
+# 格式：源镜像（裸 Docker Hub 名，不带域名） | 目标镜像（ghcr.io/sfr97/ 之后的部分）
+# 源为 Docker Hub 官方名，Actions 上先直连 docker.io，失败自动回退 docker.m.daocloud.io
 # 新增应用时同步往这里加行，并保持与 appstore 每个应用的最新 3 个版本目录一致
-# 上游原始地址：把 docker.nju.edu.cn 换成 docker.io（library 镜像则是 docker.io/library/<name>）
 
 # danmu-api
-docker.nju.edu.cn/logvar/danmu-api:1.22.1|dh-danmu-api:1.22.1
-docker.nju.edu.cn/logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
-docker.nju.edu.cn/logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
+logvar/danmu-api:1.22.1|dh-danmu-api:1.22.1
+logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
+logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
 
 # docker-proxy（双服务）
-docker.nju.edu.cn/dqzboy/registry:v5.1.9|dh-registry:v5.1.9
-docker.nju.edu.cn/dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
+dqzboy/registry:v5.1.9|dh-registry:v5.1.9
+dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 
 # dozzle
-docker.nju.edu.cn/amir20/dozzle:v11.6.2|dh-dozzle:v11.6.2
-docker.nju.edu.cn/amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
-docker.nju.edu.cn/amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
+amir20/dozzle:v11.6.2|dh-dozzle:v11.6.2
+amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
+amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
 
 # fastnet
-docker.nju.edu.cn/linkease/fastnet:0.8.10|dh-fastnet:0.8.10
-docker.nju.edu.cn/linkease/fastnet:latest|dh-fastnet:latest
+linkease/fastnet:0.8.10|dh-fastnet:0.8.10
+linkease/fastnet:latest|dh-fastnet:latest
 
 # ghproxy
-docker.nju.edu.cn/wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
-docker.nju.edu.cn/wjqserver/ghproxy:4.3.3|dh-ghproxy:4.3.3
-docker.nju.edu.cn/wjqserver/ghproxy:4.3.4|dh-ghproxy:4.3.4
+wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
+wjqserver/ghproxy:4.3.3|dh-ghproxy:4.3.3
+wjqserver/ghproxy:4.3.4|dh-ghproxy:4.3.4
 
 # litepan
-docker.nju.edu.cn/ponphil/litepan:beta|dh-litepan:beta
-docker.nju.edu.cn/ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
+ponphil/litepan:beta|dh-litepan:beta
+ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
 
 # myip
-docker.nju.edu.cn/jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
-docker.nju.edu.cn/jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
-docker.nju.edu.cn/jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
+jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
+jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
+jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
 
 # oneimg
-docker.nju.edu.cn/onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
-docker.nju.edu.cn/onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
-docker.nju.edu.cn/onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
+onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
+onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
+onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
 
 # pixhelf（单镜像约 1.36 GB，三个版本约占 4 GB）
-docker.nju.edu.cn/eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
-docker.nju.edu.cn/eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
-docker.nju.edu.cn/eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
+eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
+eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
+eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
 
 # radar
-docker.nju.edu.cn/zichuanlan/freebie-radar:v1.1.14|dh-freebie-radar:v1.1.14
-docker.nju.edu.cn/zichuanlan/freebie-radar:v1.1.15|dh-freebie-radar:v1.1.15
-docker.nju.edu.cn/zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
-docker.nju.edu.cn/zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
+zichuanlan/freebie-radar:v1.1.14|dh-freebie-radar:v1.1.14
+zichuanlan/freebie-radar:v1.1.15|dh-freebie-radar:v1.1.15
+zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
+zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
 
 # taosync
-docker.nju.edu.cn/dr34m/tao-sync:v0.5.4|dh-tao-sync:v0.5.4
-docker.nju.edu.cn/dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5
-docker.nju.edu.cn/dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
+dr34m/tao-sync:v0.5.4|dh-tao-sync:v0.5.4
+dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5
+dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
