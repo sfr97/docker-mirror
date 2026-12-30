@@ -369,3 +369,25 @@ vaultwarden/server:1.36.0|dh-vaultwarden:1.36.0
 vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 
 # new-api
+
+# baidunetdisk
+johngong/baidunetdisk:latest|dh-baidunetdisk:latest
+
+# cloudbak
+likeflyme/cloudbak:2.4.0|dh-cloudbak:2.4.0
+
+# iptv-api
+guovern/iptv-api:3.1.0|dh-iptv-api:3.1.0
+
+# mediago
+caorushizi/mediago:3.6.0|dh-mediago:3.6.0
+
+# nginxpulse
+magiccoders/nginxpulse:v1.6.26|dh-nginxpulse:v1.6.26
+
+# whois
+jinzeyang/whois:v1.7.0|dh-whois:v1.7.0
+
+# xunlei
+cnk3x/xunlei:v3.20.2|dh-xunlei:v3.20.2
+cnk3x/xunlei:4.0.0-beta|dh-xunlei:4.0.0-beta
