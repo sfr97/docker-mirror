@@ -35,7 +35,8 @@ jobs:
               exit 1
             fi
             src="${line%%|*}"
-            echo "===== ${dst}  <=  ${src}"
-            docker buildx imagetools create -t "ghcr.io/sfr97/${dst}" "${src}"
-            docker buildx imagetools inspect "ghcr.io/sfr97/${dst}" | grep -E 'Platform|MediaType|Name' || true
+            target="${line##*|}"
+            echo "===== ${target}  <=  ${src}"
+            docker buildx imagetools create -t "ghcr.io/sfr97/${target}" "${src}"
+            docker buildx imagetools inspect "ghcr.io/sfr97/${target}" | grep -E 'Platform|MediaType|Name' || true
           done
