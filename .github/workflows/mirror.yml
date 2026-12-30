@@ -35,7 +35,7 @@ jobs:
           ONLY: ${{ github.event.inputs.only }}
         run: |
           python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json, os
+          import json, os, sys
           only = (os.environ.get("ONLY") or "").strip()
           rows = []
           for line in open("mirror.txt", encoding="utf-8"):
@@ -46,6 +46,16 @@ jobs:
               if only and only not in src and only not in dst:
                   continue
               rows.append({"src": src, "dst": dst})
+
+          # 单 job 矩阵上限 256：超出按 run 号轮转分片，文件尾部新条目每轮都带上
+          CHUNK, TAIL = 200, 80
+          if not only and len(rows) > CHUNK:
+              n = int(os.environ.get("GITHUB_RUN_NUMBER", "1"))
+              head, tail = rows[:-TAIL], rows[-TAIL:]
+              rot = CHUNK - TAIL
+              start = ((n - 1) * rot) % max(len(head), 1)
+              rows = (head + head)[start:start + rot] + tail
+              print(f"分片：本次 {len(rows)} 个，run #{n}", file=sys.stderr)
           print("matrix=" + json.dumps({"include": rows}, separators=(",", ":")))
           PY
 
