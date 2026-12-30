@@ -29,13 +29,18 @@ jobs:
           set -euo pipefail
           echo "$TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           for dst in ${{ github.event.inputs.repos }}; do
-            line=$(grep -E "^[^#].*\|${dst}:" mirror.txt | head -1 || true)
+            if [ "${dst#*:}" != "$dst" ]; then
+              line=$(grep -E "^[^#].*\|${dst}$" mirror.txt | head -1 || true)
+              target="${dst}"
+            else
+              line=$(grep -E "^[^#].*\|${dst}:" mirror.txt | head -1 || true)
+              target="${line##*|}"
+            fi
             if [ -z "$line" ]; then
               echo "::error::mirror.txt 中找不到 ${dst}"
               exit 1
             fi
             src="${line%%|*}"
-            target="${line##*|}"
             echo "===== ${target}  <=  ${src}"
             docker buildx imagetools create -t "ghcr.io/sfr97/${target}" "${src}"
             docker buildx imagetools inspect "ghcr.io/sfr97/${target}" | grep -E 'Platform|MediaType|Name' || true
