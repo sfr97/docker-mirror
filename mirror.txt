@@ -13,6 +13,7 @@ johngong/baidunetdisk:latest|dh-baidunetdisk:latest
 
 # beszel
 henrygd/beszel:0.21.2|dh-beszel:0.21.2
+henrygd/beszel:0.22.0|dh-beszel:0.22.0
 
 # bitwarden
 vaultwarden/server:1.38.0-alpine|dh-vaultwarden:1.38.0-alpine
@@ -27,12 +28,14 @@ agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1
 logvar/danmu-api:1.22.5|dh-danmu-api:1.22.5
 logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
 logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
+logvar/danmu-api:1.23.0|dh-danmu-api:1.23.0
 
 # docker-proxy
 dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 dqzboy/registry:v5.1.9|dh-registry:v5.1.9
 
 # dozzle
+amir20/dozzle:v11.6.7|dh-dozzle:v11.6.7
 amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
 amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
 amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
@@ -397,9 +400,6 @@ vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 # new-api
 
 # prefetch (应用新版本发布前预转存)
-henrygd/beszel:0.22.0|dh-beszel:0.22.0
-logvar/danmu-api:1.23.0|dh-danmu-api:1.23.0
-amir20/dozzle:v11.6.7|dh-dozzle:v11.6.7
 ponphil/litepan:v1.1.0|dh-litepan:v1.1.0
 onexru/oneimg-oneimg:4.0.8|dh-oneimg-oneimg:4.0.8
 openlistteam/openlist:v4.2.10-aria2|dh-openlist:v4.2.10-aria2
