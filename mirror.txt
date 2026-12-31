@@ -6,6 +6,7 @@
 
 
 # alist
+xhofe/alist:v3.71.0|dh-alist:v3.71.0
 xhofe/alist:v3.70.0|dh-alist:v3.70.0
 
 # baidunetdisk
@@ -57,6 +58,7 @@ ghcr.io/komari-monitor/komari:1.7.1|dh-komari:1.7.1
 ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
 
 # litepan
+ponphil/litepan:v1.1.1|dh-litepan:v1.1.1
 ponphil/litepan:v1.0.0|dh-litepan:v1.0.0
 ponphil/litepan:beta|dh-litepan:beta
 
@@ -98,6 +100,7 @@ magiccoders/nginxpulse:v1.6.26|dh-nginxpulse:v1.6.26
 onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
 onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
 onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
+onexru/oneimg-oneimg:4.0.9|dh-oneimg-oneimg:4.0.9
 
 # openlist
 openlistteam/openlist:latest|dh-openlist:latest
@@ -133,6 +136,7 @@ redis:6.2.24|dh-redis:6.2.24
 rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
 
 # sub2api
+weishaw/sub2api:0.2.34|dh-sub2api:0.2.34
 weishaw/sub2api:0.2.32|dh-sub2api:0.2.32
 weishaw/sub2api:0.2.31|dh-sub2api:0.2.31
 weishaw/sub2api:0.2.30|dh-sub2api:0.2.30
@@ -147,6 +151,7 @@ ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
 
 # uptime-kuma
 louislam/uptime-kuma:2.5.13|dh-uptime-kuma:2.5.13
+louislam/uptime-kuma:2.5.14|dh-uptime-kuma:2.5.14
 
 # mediago
 
