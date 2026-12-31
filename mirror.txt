@@ -24,8 +24,8 @@ likeflyme/cloudbak:2.4.0|dh-cloudbak:2.4.0
 agentscope/qwenpaw:v2.3.1|dh-qwenpaw:v2.3.1
 
 # danmu-api
-logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
 logvar/danmu-api:1.22.5|dh-danmu-api:1.22.5
+logvar/danmu-api:1.22.3|dh-danmu-api:1.22.3
 logvar/danmu-api:1.22.4|dh-danmu-api:1.22.4
 
 # docker-proxy
@@ -33,8 +33,8 @@ dqzboy/hubcmd-ui:v5.1.9|dh-hubcmd-ui:v5.1.9
 dqzboy/registry:v5.1.9|dh-registry:v5.1.9
 
 # dozzle
-amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
 amir20/dozzle:v11.6.6|dh-dozzle:v11.6.6
+amir20/dozzle:v11.6.5|dh-dozzle:v11.6.5
 amir20/dozzle:v11.6.3|dh-dozzle:v11.6.3
 
 # fastnet
@@ -64,26 +64,26 @@ memcached:1.6.22-alpine3.18|dh-memcached:1.6.22-alpine3.18
 memcached:1.6.47-alpine3.25|dh-memcached:1.6.47-alpine3.25
 
 # mongodb
+mongo:8.0.4|dh-mongodb:8.0.4
 mongo:7.0.50|dh-mongodb:7.0.50
 mongo:8.3.18|dh-mongodb:8.3.18
-mongo:8.0.4|dh-mongodb:8.0.4
 
 # myip
-jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
 jason5ng32/myip:v8.2.0|dh-myip:v8.2.0
+jason5ng32/myip:v8.3.0|dh-myip:v8.3.0
 jason5ng32/myip:v8.4.0|dh-myip:v8.4.0
 
 # mysql
 mysql:8.0.46|dh-mysql:8.0.46
 mysql:8.4.13|dh-mysql:8.4.13
-mysql:9.7.4|dh-mysql:9.7.4
 mysql:26.10.0|dh-mysql:26.10.0
+mysql:9.7.4|dh-mysql:9.7.4
 
 # new-api
-calciumion/new-api:v1.0.0-rc.49|dh-new-api:v1.0.0-rc.49
-calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
 calciumion/new-api:v1.0.0-rc.50|dh-new-api:v1.0.0-rc.50
 calciumion/new-api:v1.0.0-rc.53|dh-new-api:v1.0.0-rc.53
+calciumion/new-api:v1.0.0-rc.51|dh-new-api:v1.0.0-rc.51
+calciumion/new-api:v1.0.0-rc.49|dh-new-api:v1.0.0-rc.49
 calciumion/new-api:v1.0.0-rc.52|dh-new-api:v1.0.0-rc.52
 calciumion/new-api:latest|dh-new-api:latest
 
@@ -91,9 +91,9 @@ calciumion/new-api:latest|dh-new-api:latest
 magiccoders/nginxpulse:v1.6.26|dh-nginxpulse:v1.6.26
 
 # oneimg
-onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
 onexru/oneimg-oneimg:4.0.3|dh-oneimg-oneimg:4.0.3
 onexru/oneimg-oneimg:4.0.5|dh-oneimg-oneimg:4.0.5
+onexru/oneimg-oneimg:4.0.4|dh-oneimg-oneimg:4.0.4
 
 # openlist
 openlistteam/openlist:latest|dh-openlist:latest
@@ -102,22 +102,22 @@ openlistteam/openlist:latest|dh-openlist:latest
 phpmyadmin:5.2.3|dh-phpmyadmin:5.2.3
 
 # pixhelf
+eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
 eureka6688/pixhelf:0.4.0|dh-pixhelf:0.4.0
 eureka6688/pixhelf:0.3.6|dh-pixhelf:0.3.6
-eureka6688/pixhelf:0.4.1|dh-pixhelf:0.4.1
 
 # postgres
+postgres:18.7-alpine|dh-postgres:18.7-alpine
 postgres:18.6-alpine|dh-postgres:18.6-alpine
 postgres:19.0-alpine|dh-postgres:19.0-alpine
-postgres:18.7-alpine|dh-postgres:18.7-alpine
 
 # qinglong
 whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
 
 # radar
+zichuanlan/freebie-radar:v1.16.0|dh-freebie-radar:v1.16.0
 zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
 zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
-zichuanlan/freebie-radar:v1.16.0|dh-freebie-radar:v1.16.0
 
 # redis
 redis:7.4.12|dh-redis:7.4.12
@@ -128,14 +128,14 @@ redis:6.2.24|dh-redis:6.2.24
 rustdesk/rustdesk-server-s6:1.1.16|dh-rustdesk-server-s6:1.1.16
 
 # sub2api
-weishaw/sub2api:0.2.30|dh-sub2api:0.2.30
 weishaw/sub2api:0.2.32|dh-sub2api:0.2.32
 weishaw/sub2api:0.2.31|dh-sub2api:0.2.31
+weishaw/sub2api:0.2.30|dh-sub2api:0.2.30
 
 # taosync
+dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
 dr34m/tao-sync:v0.5.4|dh-tao-sync:v0.5.4
 dr34m/tao-sync:v0.5.5|dh-tao-sync:v0.5.5
-dr34m/tao-sync:v0.5.6|dh-tao-sync:v0.5.6
 
 # umami
 ghcr.io/umami-software/umami:3.5.1|dh-umami:3.5.1
@@ -415,3 +415,6 @@ programzmh/next-whois-ui:latest|dh-next-whois:latest
 
 # home-assistant
 homeassistant/home-assistant:2026.12.4|dh-home-assistant:2026.12.4
+
+# agent2api
+aimodcc/agent2api:3.7.10|dh-agent2api:3.7.10
