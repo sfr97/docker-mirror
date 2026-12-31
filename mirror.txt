@@ -50,6 +50,7 @@ wjqserver/ghproxy:4.3.2|dh-ghproxy:4.3.2
 guovern/iptv-api:3.1.0|dh-iptv-api:3.1.0
 
 # komari
+ghcr.io/komari-monitor/komari:1.7.1|dh-komari:1.7.1
 ghcr.io/komari-monitor/komari:1.7.0|dh-komari:1.7.0
 
 # litepan
@@ -399,7 +400,6 @@ vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 henrygd/beszel:0.22.0|dh-beszel:0.22.0
 logvar/danmu-api:1.23.0|dh-danmu-api:1.23.0
 amir20/dozzle:v11.6.7|dh-dozzle:v11.6.7
-ghcr.io/komari-monitor/komari:1.7.1|dh-komari:1.7.1
 ponphil/litepan:v1.1.0|dh-litepan:v1.1.0
 onexru/oneimg-oneimg:4.0.8|dh-oneimg-oneimg:4.0.8
 openlistteam/openlist:v4.2.10-aria2|dh-openlist:v4.2.10-aria2
