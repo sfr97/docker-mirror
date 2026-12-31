@@ -122,6 +122,7 @@ whyour/qinglong:2.25.0-debian|dh-qinglong:2.25.0-debian
 zichuanlan/freebie-radar:v1.16.0|dh-freebie-radar:v1.16.0
 zichuanlan/freebie-radar:v1.11.0|dh-freebie-radar:v1.11.0
 zichuanlan/freebie-radar:v1.15.0|dh-freebie-radar:v1.15.0
+zichuanlan/freebie-radar:v1.17.0|dh-freebie-radar:v1.17.0
 
 # redis
 redis:7.4.12|dh-redis:7.4.12
@@ -403,7 +404,6 @@ vaultwarden/server:1.35.8|dh-vaultwarden:1.35.8
 ponphil/litepan:v1.1.0|dh-litepan:v1.1.0
 onexru/oneimg-oneimg:4.0.8|dh-oneimg-oneimg:4.0.8
 openlistteam/openlist:v4.2.10-aria2|dh-openlist:v4.2.10-aria2
-zichuanlan/freebie-radar:v1.17.0|dh-freebie-radar:v1.17.0
 weishaw/sub2api:0.2.33|dh-sub2api:0.2.33
 
 # xunlei
